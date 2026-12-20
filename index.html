@@ -113,6 +113,7 @@ nav::-webkit-scrollbar{display:none}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,72px);align-items:center;padding-block:clamp(56px,7vw,92px)}
 .hero .wrap>*{min-width:0}
 .dark.hero{background:radial-gradient(90% 120% at 85% 10%,#2A2B31 0%,#141518 50%,#0D0E10 100%);position:relative;overflow:hidden}
+.hero .wrap{align-items:center}
 .hero .wrap{position:relative}
 .hero .gem{position:absolute;right:-60px;top:-40px;width:520px;max-width:60vw;opacity:.10;pointer-events:none;color:var(--champagne)}
 @media (max-width:900px){.hero .gem{display:none}}
@@ -389,6 +390,36 @@ footer .fbot .wrap{padding-block:32px 36px;display:grid;gap:22px}
   .mbar .btn{min-height:54px;padding:0 12px}
   footer .fbot .wrap{padding-bottom:110px}
 }
+/* ---------- photography ---------- */
+.hphoto{position:relative;margin:0;justify-self:stretch}
+.hphoto .frame{aspect-ratio:4/5;max-height:560px;width:100%;border-radius:200px 200px 10px 10px;overflow:hidden;background:#24252A;border:1px solid rgba(196,168,119,.45);box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
+.hphoto img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+.hphoto::before{content:"";position:absolute;inset:-14px 14px 26px -14px;border:1px solid rgba(196,168,119,.35);border-radius:210px 210px 12px 12px;pointer-events:none}
+.chip{position:absolute;left:-24px;bottom:34px;background:#fff;color:var(--ink);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 20px 40px -20px rgba(0,0,0,.7);font-size:.92rem;max-width:calc(100% - 8px)}
+.chip svg{width:26px;height:26px;color:var(--champagne-text);flex-shrink:0}
+.chip b{display:block;font-weight:600}
+@media (max-width:900px){.hphoto{max-width:460px;justify-self:center}.hphoto .frame{aspect-ratio:5/4;border-radius:10px}.hphoto::before{display:none}.chip{left:12px}}
+.finderband .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.finderband .wrap>*{min-width:0}
+.finderband .finder{border:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(0,0,0,.45)}
+@media (max-width:860px){.finderband .wrap{grid-template-columns:1fr}}
+.withphoto{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.withphoto>*{min-width:0}
+.withphoto figure{margin:0;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#24252A;border:1px solid rgba(196,168,119,.35)}
+.withphoto img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:860px){.withphoto{grid-template-columns:1fr}}
+.banner{position:relative;min-height:clamp(340px,42vw,480px);display:grid;align-items:center;color:#fff;background:#17181C var(--img) center 35%/cover no-repeat}
+.banner::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,14,16,.88) 0%,rgba(13,14,16,.6) 45%,rgba(13,14,16,.15) 100%)}
+.banner .wrap{position:relative;width:100%;padding-block:56px}
+.banner blockquote{margin:0;max-width:20ch;font:400 clamp(2rem,4.4vw,3.2rem)/1.12 var(--f-head)}
+.banner p{margin-top:18px;color:#E4E2DC;max-width:44ch;font-size:1.05rem}
+.phead.photo{background:#17181C var(--img) center/cover no-repeat;position:relative}
+.phead.photo::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,14,16,.94) 0%,rgba(13,14,16,.78) 50%,rgba(13,14,16,.35) 100%)}
+.phead.photo .wrap{position:relative;padding-block:clamp(72px,9vw,128px)}
+.qphoto{margin:0;border-radius:10px;overflow:hidden;aspect-ratio:16/10;background:#24252A}
+.qphoto img{width:100%;height:100%;object-fit:cover;display:block}
+.credits{font-size:.78rem;color:#8E9099}
+.credits a{color:#B9BBC2}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:8px;font-weight:700;opacity:0;transition:all .25s;pointer-events:none;z-index:80}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -441,7 +472,10 @@ footer .fbot .wrap{padding-block:32px 36px;display:grid;gap:22px}
       </div>
       <p class="callnote">Serving Georgia families only. Prefer to talk? Call <a href="tel:+14783418428" class="tnum">478-341-8428</a>.</p>
     </div>
-    <div class="finder" id="finder-home"></div>
+    <figure class="hphoto">
+      <div class="frame"><img src="https://images.unsplash.com/photo-1758691031787-90867cb6fb2c?auto=format&fit=crop&w=1400&q=72" alt="A smiling older couple sitting together at home" fetchpriority="high"></div>
+      <figcaption class="chip"><svg><use href="#i-steth"/></svg><span><b>No medical exam</b>Plans for ages 0 to 85</span></figcaption>
+    </figure>
   </div></div>
 
   <div class="facts"><div class="wrap">
@@ -450,6 +484,15 @@ footer .fbot .wrap{padding-block:32px 36px;display:grid;gap:22px}
     <div class="fact"><svg><use href="#i-life"/></svg><b>Coverage for life</b><span>Whole life plans don't expire as you get older.</span></div>
     <div class="fact"><svg><use href="#i-cash"/></svg><b>Ages 0 to 85</b><span>Plans for nearly every age and health situation.</span></div>
   </div></div>
+
+  <section class="finderband mist">
+    <div class="wrap">
+      <div class="shead"><p class="eyebrow">Find your plan</p><h2>See which plan fits in two questions</h2>
+        <p class="lede">Enter the age of the person you'd like to cover and tell us about their health. We'll show the plans they can apply for.</p>
+        <p class="lede">Shopping for a parent? Use their age.</p></div>
+      <div class="finder" id="finder-home"></div>
+    </div>
+  </section>
 
   <section>
     <div class="wrap cost">
@@ -471,7 +514,9 @@ footer .fbot .wrap{padding-block:32px 36px;display:grid;gap:22px}
   </section>
 
   <section class="dark support">
-    <div class="wrap two" style="align-items:center">
+    <div class="wrap withphoto">
+      <figure><img src="https://images.unsplash.com/photo-1534768654272-e97681c3a2c7?auto=format&fit=crop&w=1200&q=72" alt="An older woman's hand holding a baby's hand" loading="lazy"></figure>
+      <div style="display:grid;gap:26px">
       <div class="shead"><p class="eyebrow">More than a check</p><h2>Help for your family when they need it most</h2>
         <p class="lede">Final expense policies from Lincoln Heritage come with a free membership in the Funeral Consumer Guardian Society&reg;, an independent consumer advocate for families.</p></div>
       <div class="list onnavy">
@@ -479,8 +524,16 @@ footer .fbot .wrap{padding-block:32px 36px;display:grid;gap:22px}
         <div><svg><use href="#i-check"/></svg><p><b>Your wishes on file</b>Record the kind of service you'd want ahead of time.</p></div>
         <div><svg><use href="#i-check"/></svg><p><b>Support with the details</b>Your family gets guidance through the arrangements, at no added cost.</p></div>
       </div>
+      </div>
     </div>
   </section>
+
+  <div class="banner" style="--img:url('https://images.unsplash.com/photo-1761839258657-457dda39b5cc?auto=format&fit=crop&w=2200&q=72')">
+    <div class="wrap">
+      <blockquote>Planning ahead is a gift to the people you love.</blockquote>
+      <p>One call today means your family won't have to make hard money decisions on the worst day of their lives.</p>
+    </div>
+  </div>
 
   <section class="mist">
     <div class="wrap">
@@ -510,7 +563,7 @@ footer .fbot .wrap{padding-block:32px 36px;display:grid;gap:22px}
 
 <!-- ================= COVERAGE ================= -->
 <div class="view" data-view="coverage">
-  <div class="dark phead"><div class="wrap">
+  <div class="dark phead photo" style="--img:url('https://images.unsplash.com/photo-1593458819983-23713d2015e8?auto=format&fit=crop&w=2000&q=72')"><div class="wrap">
     <p class="eyebrow">Our coverage</p>
     <h1>Final expense plans for ages 0 to 85</h1>
     <p class="lede">Which plan fits depends mostly on your age and your health. Use the table below, or enter an age to see your options.</p>
@@ -554,7 +607,7 @@ footer .fbot .wrap{padding-block:32px 36px;display:grid;gap:22px}
 
 <!-- ================= PLANNING ================= -->
 <div class="view" data-view="planning">
-  <div class="dark phead"><div class="wrap">
+  <div class="dark phead photo" style="--img:url('https://images.unsplash.com/photo-1773234005378-ceebf3c877b9?auto=format&fit=crop&w=2000&q=72')"><div class="wrap">
     <p class="eyebrow">Planning guide</p>
     <h1>Planning ahead is one of the kindest things you can do</h1>
     <p class="lede">A few decisions made today can spare your family hard choices and unexpected bills later.</p>
@@ -602,7 +655,7 @@ footer .fbot .wrap{padding-block:32px 36px;display:grid;gap:22px}
 
 <!-- ================= ABOUT ================= -->
 <div class="view" data-view="about">
-  <div class="dark phead"><div class="wrap">
+  <div class="dark phead photo" style="--img:url('https://images.unsplash.com/photo-1489714966589-270c6efc0cb6?auto=format&fit=crop&w=2000&q=72')"><div class="wrap">
     <p class="eyebrow">About us</p>
     <h1>A Georgia firm built on patience and plain talk</h1>
   </div></div>
@@ -620,6 +673,7 @@ footer .fbot .wrap{padding-block:32px 36px;display:grid;gap:22px}
         </div>
       </div>
       <div style="display:grid;gap:20px">
+        <figure class="qphoto"><img src="https://images.unsplash.com/photo-1593458819983-23713d2015e8?auto=format&fit=crop&w=2000&q=72" alt="A road lined with live oak trees at Wormsloe, near Savannah, Georgia" loading="lazy"></figure>
         <div class="card">
           <h3>Contact us</h3>
           <div class="crow"><small>Phone</small><div class="v"><a href="tel:+14783418428" class="tnum">478-341-8428</a><button class="copy" data-copy="478-341-8428">Copy</button></div></div>
@@ -639,7 +693,7 @@ footer .fbot .wrap{padding-block:32px 36px;display:grid;gap:22px}
 
 <!-- ================= QUOTE ================= -->
 <div class="view" data-view="quote">
-  <div class="dark phead"><div class="wrap">
+  <div class="dark phead photo" style="--img:url('https://images.unsplash.com/photo-1528519655071-824c1b2adcb3?auto=format&fit=crop&w=2000&q=72')"><div class="wrap">
     <p class="eyebrow">Request a quote</p>
     <h1>Get your free quote</h1>
     <p class="lede">Three short steps. Your agent will call at the time you choose with prices for the plans you qualify for. Available to Georgia residents.</p>
@@ -647,6 +701,7 @@ footer .fbot .wrap{padding-block:32px 36px;display:grid;gap:22px}
   <section>
     <div class="wrap qgrid">
       <aside class="qside">
+        <figure class="qphoto"><img src="https://images.unsplash.com/photo-1528519655071-824c1b2adcb3?auto=format&fit=crop&w=1000&q=72" alt="An older man talking on his phone" loading="lazy"></figure>
         <div class="card">
           <h3>Rather talk to a person?</h3>
           <p style="color:var(--muted)">Call and we'll take your information over the phone.</p>
@@ -763,6 +818,7 @@ footer .fbot .wrap{padding-block:32px 36px;display:grid;gap:22px}
   <div class="fbot"><div class="wrap">
     <div class="fcontact tnum"><span>478-341-8428</span><span>229-591-0152</span><span>jones.jacques22@gmail.com</span><span>Serving Georgia only</span></div>
     <p class="legal">Forgepoint Financial · Jacques Jones, licensed life and health insurance agent in the state of Georgia. We currently serve Georgia residents only. Policies are issued by Lincoln Heritage Life Insurance Company. Coverage, benefits, waiting periods and premiums vary by age, health and state, and are subject to the terms and limitations of the policy. Not all applicants will qualify. Funeral Consumer Guardian Society is a registered trademark of its owner. Funeral cost figures are national medians from the National Funeral Directors Association and are shown for planning purposes only.</p>
+    <p class="credits">Photos on <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> by Vitaly Gariev, Rod Long, Land O'Lakes, Inc., Ryan Arnst, Thomas Griggs, Jessica Furtney and Jenna Anderson.</p>
   </div></div>
 </footer>
 <div class="mbar"><a class="btn btn-primary tnum" href="tel:+14783418428"><svg><use href="#i-phone"/></svg>Call us</a><button class="btn btn-gold" data-go="quote">Get a quote</button></div>
